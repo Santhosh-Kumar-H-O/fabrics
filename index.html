@@ -4,284 +4,266 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fabric and knit guide</title>
-<meta name="claude:search" content="An illustrated reference to T-shirt, polo and shirt fabrics: knit structures such as single jersey, interlock, rib, pique, ottoman, waffle, French terry and slub, woven shirtings such as poplin, oxford, twill, herringbone, dobby, linen, chambray, denim, seersucker and flannel, with links to brands that sell each, including Subtle and Saadaa, plus yarn ply, cotton grades, GSM weight ranges and fibre blends. Each fabric has a drawn swatch, feel, pros and cons, breathability bars for warm weather and air-conditioned offices, and typical use. Reads like a textile swatch book or buying guide.">
+<meta name="claude:search" content="An illustrated, tabbed reference to T-shirt, polo and shirt fabrics, drawn with a custom library of yarn-level illustrations: knits such as single jersey, interlock, rib, pique, ottoman, waffle and French terry, and woven shirtings such as poplin, oxford, pinpoint and royal oxford, twill, herringbone, dobby, linen, chambray, denim, seersucker and flannel. Each fabric has scores for airflow, shape hold, air-conditioning comfort and crease resistance, pros and cons, and links to brands that sell it, including Subtle and Saadaa. Also covers yarn ply, cotton grades, GSM weight and fibre blends.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#11132a);--ink:light-dark(#16182e,#eceef8);--mute:light-dark(#555a76,#a9aecb);
---ind:light-dark(#262d78,#1b2060);--ind2:light-dark(#eef0fb,#1a1d3d);--line:light-dark(#d9dcef,#2e3260);
---red:light-dark(#c4362b,#ff7a6b);--card:light-dark(#f6f7fc,#181b38);--thread:#f4f1ea}
+--ind:#262d78;--soft:light-dark(#eef0fb,#1a1d3d);--line:light-dark(#d9dcef,#2e3260);
+--red:light-dark(#c4362b,#ff8b7d);--card:light-dark(#f6f7fc,#181b38);--dot:light-dark(#262d78,#8f97ff)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0 0 .4em}
-h1{font-size:clamp(34px,5.4vw,52px);font-weight:800}
-h2{font-size:clamp(26px,3.6vw,36px);font-weight:800}
-h3{font-size:21px;font-weight:700}
-p{margin:0 0 .8em;max-width:70ch}
-.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1240px;margin:0 auto}
-.hero{background:var(--ind);color:#f4f1ea}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center}
-.hero p{color:#d6d9f2}
-.stamp{font-size:14px;color:#b9bde6}
-.hero svg{width:100%;height:auto;display:block}
-.verdict{background:rgba(255,255,255,.08);border-radius:14px;padding:16px 18px;margin-top:14px}
-.verdict b{color:#ffb3a8}
-nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);background:var(--bg);position:sticky;top:0;z-index:5}
-nav.scroll a{flex:none;color:var(--ink);text-decoration:none;padding:10px 14px;border-radius:999px;background:var(--card);font-size:15px}
-nav.scroll a:focus-visible,nav.scroll a:hover{outline:2px solid var(--red)}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,system-ui,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(30px,3.6vw,44px);font-weight:800;margin-bottom:12px}
+h2{font-size:24px;font-weight:800;margin-bottom:10px}
+h3{font-size:17px;font-weight:600}
+p{margin:0 0 .7em;max-width:75ch}
+a{color:var(--red)}
+button,select,input{font:inherit;font-size:15px}
+.top{position:sticky;top:0;z-index:20;background:var(--ind);color:#f4f1ea;display:flex;align-items:center;gap:14px;padding:0 max(2vw,16px);height:56px;white-space:nowrap}
+.top b{font-family:Archivo,sans-serif;font-weight:800;font-size:18px}
+.tabs{display:flex;gap:2px;overflow-x:auto;flex:1;scrollbar-width:none}
+.tabs a{flex:none;color:#d6d9f2;text-decoration:none;padding:8px 13px;border-radius:8px;font-size:15px;font-weight:600}
+.tabs a[aria-current=page]{background:#f4f1ea;color:var(--ind)}
+.tabs a:focus-visible,.top button:focus-visible{outline:2px solid #ffb3a8;outline-offset:2px}
+.ver{font-size:14px;color:#b9bde6}
+.haz{background:#ffcf5c;color:#3a2a00;border:0;border-radius:999px;padding:6px 12px;font-weight:600;cursor:pointer;min-height:36px}
+#hazlist{position:fixed;right:max(2vw,16px);top:62px;z-index:30;width:min(460px,92vw);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:14px 18px}
+#hazlist ol{margin:6px 0 0;padding-left:1.2em;font-size:15px}#hazlist li{margin:6px 0}
+main{max-width:1600px;margin:0 auto;padding:20px max(2vw,16px) 40px}
+section.tab[hidden]{display:none}
+.bar{position:sticky;top:56px;z-index:10;background:var(--bg);display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:8px}
+.bar label{display:flex;align-items:center;gap:8px;font-size:15px}
+.bar input[type=search],.bar select{height:40px;border:1px solid var(--line);border-radius:8px;padding:0 10px;background:var(--bg);color:var(--ink);font-size:16px}
+.bar input[type=checkbox]{width:20px;height:20px;accent-color:var(--ind)}
+.count{margin-left:auto;color:var(--mute);font-size:15px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center;background:var(--ind);color:#f4f1ea;border-radius:16px;padding:clamp(18px,3vw,36px);margin-bottom:18px}
+.hero p{color:#d6d9f2}.hero svg{width:100%;height:auto;display:block;border-radius:10px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:18px}
+.strip div{background:var(--card);padding:12px 14px;font-size:15px}.strip b{display:block;font-family:Archivo,sans-serif;font-size:19px;color:var(--red);margin-bottom:2px}
 .scroll{overflow-x:auto}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,350px),1fr));gap:20px}
-.fab{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-.fab svg{display:block;width:100%;height:150px}
-.fab .in{padding:16px 18px 18px}
-.gsm{font-size:14px;color:var(--mute);margin-bottom:8px}
-.fab ul{margin:.2em 0 .7em;padding-left:1.1em}
-.fab li{margin:.15em 0}
-.k{font-weight:600}
-.bars{display:grid;gap:6px;margin:10px 0}
-.bar{display:grid;grid-template-columns:8.5em minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:14px}
-.bar i{display:block;height:10px;border-radius:5px;background:var(--line);position:relative;overflow:hidden}
-.bar i b{position:absolute;inset:0 auto 0 0;background:var(--ind);border-radius:5px}
-:root[data-theme=dark] .bar i b{background:#8f97ff}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i b{background:#8f97ff}}
-.use{font-size:15px;color:var(--mute)}
-.br{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:15px}
-.br a{display:inline-block;margin:2px 0}
-.br small{color:var(--mute);font-size:13px}
-.alt{background:var(--ind2)}
-.cmp{display:grid;gap:10px;margin-top:16px}
-.row{display:grid;grid-template-columns:10em minmax(0,1fr);gap:12px;align-items:center}
-.row .t{height:30px;border-radius:6px;background:var(--ind);color:#fff;font-size:13px;display:flex;align-items:center;padding:0 10px;white-space:nowrap}
-.row .t.hot{background:var(--red)}
-.row span{font-size:15px}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:28px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-family:Archivo,sans-serif;font-weight:700}
-.scale{display:flex;height:46px;border-radius:10px;overflow:hidden;margin:14px 0 6px}
-.scale div{display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;text-align:center;padding:0 4px}
-.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
-.pick{background:var(--card);border-radius:16px;padding:18px}
-.pick .p{font-family:Archivo,sans-serif;font-weight:800;font-size:30px;color:var(--red)}
-.tag{display:inline-block;font-size:13px;padding:3px 10px;border-radius:999px;background:var(--ind);color:#fff;margin:0 4px 6px 0}
-ol.steps{counter-reset:s;list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
-ol.steps li{background:var(--card);border-radius:14px;padding:16px;counter-increment:s}
-ol.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;margin-bottom:8px}
-footer{font-size:14px;color:var(--mute)}
-a{color:var(--red)}
-@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}.row{grid-template-columns:minmax(0,1fr)}}
+th{font-family:Archivo,sans-serif;font-weight:600;font-size:15px;background:var(--soft);white-space:nowrap}
+th[data-k]{cursor:pointer}th[data-k]::after{content:" ↕";color:var(--mute)}
+td small,.sm{color:var(--mute);font-size:14px}
+.m{display:inline-flex;gap:3px;vertical-align:middle}.m s{width:11px;height:11px;border-radius:50%;background:var(--line);text-decoration:none}.m s.on{background:var(--dot)}
+details.acc{border:1px solid var(--line);border-radius:12px;margin:8px 0;background:var(--bg)}
+details.acc>summary{list-style:none;cursor:pointer;padding:10px 14px;display:flex;gap:12px;align-items:center}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::before{content:"▸";color:var(--mute);flex:none;transition:transform .15s}
+details.acc[open]>summary::before{transform:rotate(90deg)}
+details.acc[open]>summary{border-bottom:1px solid var(--line)}
+.body{padding:14px 18px}
+.hd,.row{display:grid;grid-template-columns:120px minmax(150px,1.1fr) repeat(4,108px) minmax(0,2.2fr) 40px;gap:12px;align-items:center}
+.hd{padding:4px 14px 4px 40px;font-size:14px;color:var(--mute);font-weight:600}
+.row{flex:1}
+.row svg{width:120px;height:52px;display:block;border-radius:6px}
+.row .v{font-size:15px}
+.flag{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:8px;text-decoration:none;color:var(--mute);border:1px solid var(--line);background:var(--bg)}
+.flag:hover,.flag:focus-visible{color:var(--red);border-color:var(--red)}
+.det{display:grid;grid-template-columns:minmax(0,1.15fr) repeat(3,minmax(0,1fr));gap:20px}
+.det svg{width:100%;aspect-ratio:420/150;height:auto;display:block;border-radius:10px}
+.det h4{margin:0 0 4px;font-size:15px;font-family:Archivo,sans-serif;font-weight:600}
+.det ul{margin:0;padding-left:1.1em}.det li{margin:2px 0}
+.cons li{color:var(--red)}
+.brands a{display:inline-block}.brands div{margin:0 0 6px}
+body.nobrands .brands{display:none}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.gal figure{margin:0;background:var(--card);border-radius:12px;overflow:hidden}
+.gal svg{width:100%;height:auto;display:block}
+.gal figcaption{display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:15px}
+.gal figcaption span{flex:1}
+.btn{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.btn:hover,.btn:focus-visible{border-color:var(--ind)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chips button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--ind);color:#fff;border-color:var(--ind)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.two svg{width:100%;height:auto;display:block}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;counter-reset:s}
+ol.steps li{background:var(--card);border-radius:10px;padding:12px;counter-increment:s;font-size:15px}
+ol.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--red);color:#fff;font-weight:600;margin-bottom:6px}
+.ico{width:44px;height:44px;border-radius:8px;display:block}
+.sumtxt{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;flex:1}
+.sumtxt b{font-family:Archivo,sans-serif;font-weight:600}
+.sumtxt span{color:var(--mute);font-size:15px}
+@media(max-width:1100px){.hd{display:none}.row .flag{grid-column:3;grid-row:1}.row{grid-template-columns:100px minmax(0,1fr) 40px}.row svg{width:100px}.row .mt,.row .v{grid-column:2/4}.row .mt{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}.row .mt::before{content:attr(data-l);color:var(--mute);margin-right:4px}.det{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.strip,ol.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.hero,.two,.det{grid-template-columns:minmax(0,1fr)}.ver{display:none}.top b{display:none}.strip,ol.steps{grid-template-columns:minmax(0,1fr)}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent.replace(' ↕','')||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-
-<header class="band hero">
- <div class="wrap">
-  <div>
-   <h1>How a shirt is knitted or woven decides how it wears</h1>
-   <p>Every knit is one yarn pulled through loops of itself. Change how the loops stack, how thick the yarn is and what fibre it is spun from, and the same shirt goes from airy and drapey to dense and structured.</p>
-   <div class="verdict"><p style="margin:0">For a mostly air-conditioned office in Bengaluru: <b>mid-weight (180 to 220 grams per square metre) pique, interlock or good single jersey in combed or long-staple cotton</b> is the sweet spot. Heavy ottoman and French terry look sharp indoors but run warm on the commute.</p></div>
-   <p class="stamp" style="margin-top:14px">Updated 15-Dec-2026 07:38 IST</p>
-  </div>
-  <svg id="hero" viewBox="0 0 560 420" role="img" aria-label="Magnified single jersey knit showing V-shaped stitches in columns and rows"></svg>
- </div>
+<div id="sprite"></div>
+<header class="top">
+ <b>Fabric guide</b>
+ <nav class="tabs" aria-label="Sections">
+  <a href="#overview">Overview</a><a href="#knits">Knits</a><a href="#wovens">Woven shirtings</a><a href="#yarn">Yarn and weight</a><a href="#fibres">Fibres</a><a href="#graphics">Graphics library</a><a href="#revisions">Revisions</a>
+ </nav>
+ <span class="ver">Version 5 · 16-Dec-2026 17:57 IST</span>
+ <button class="haz" id="haz" aria-expanded="false" aria-controls="hazlist">⚠ 7</button>
 </header>
+<div id="hazlist" hidden>
+ <h3>Cautions</h3>
+ <ol id="cautions"></ol>
+</div>
 
-<nav class="scroll" aria-label="Sections">
- <a href="#knits">Knit structures</a><a href="#woven">Woven shirtings</a><a href="#weight">Weight (GSM)</a><a href="#yarn">Yarn and cotton</a><a href="#fibres">Fibre blends</a><a href="#shortlist">Your shortlist</a><a href="#check">In-store checks</a>
-</nav>
-
-<section class="band" id="knits">
- <div class="wrap">
-  <h2>Knit structures, from airiest to most structured</h2>
-  <p>The bars rate each structure for a Bengaluru day: <span class="k">airflow</span> is how freely air and sweat pass through, <span class="k">shape hold</span> is how well it keeps a crisp office look, and <span class="k">air-conditioning comfort</span> is how pleasant it feels sitting at 22 to 24 °C for eight hours. Ratings are out of five and compare typical versions at their usual weights.</p>
-  <div class="grid" id="fabs"></div>
- </div>
-</section>
-
-<section class="band alt" id="woven">
- <div class="wrap">
-  <h2>Woven shirtings: crisper, cooler, less stretch</h2>
-  <p>Woven fabric crosses two sets of yarn at right angles (warp running down, weft running across) instead of looping one yarn. It does not stretch unless elastane is added, holds a collar and placket sharply, and in light weights breathes better than most knits. Shirt fabric is usually described by weave and thread count rather than grams per square metre; most shirtings fall between about 90 and 150 grams per square metre, linen and flannel heavier.</p>
-  <p>Oxford comes in three main versions, shown side by side below: classic oxford, finer pinpoint oxford and patterned royal oxford.</p>
-  <div class="grid" id="wovens"></div>
- </div>
-</section>
-
-<section class="band" id="weight">
- <div class="wrap two">
+<main>
+<section class="tab" id="t-overview">
+ <div class="hero">
   <div>
-   <h2>GSM is fabric weight, not quality</h2>
-   <p>GSM means grams per square metre. A 210 GSM polo uses 210 grams of fabric per square metre of cloth. Higher GSM means more opaque, more structured and warmer, but a 160 GSM shirt in fine long-staple cotton can feel more premium than a 240 GSM one in coarse yarn.</p>
-   <p>Rough guide for Bengaluru: outdoors or on a two-wheeler, stay at or under 200. Desk all day under air-conditioning, 200 to 260 is comfortable and holds shape better.</p>
-   <div class="scale" aria-hidden="true">
-    <div style="flex:40;background:#7d86d9">Light</div>
-    <div style="flex:40;background:#4b55b8">Mid</div>
-    <div style="flex:40;background:#262d78">Heavy</div>
-    <div style="flex:60;background:#c4362b">Sweat weight</div>
-   </div>
-   <div class="ticks"><span>120</span><span>160</span><span>200</span><span>240</span><span>300+</span></div>
+   <h1>For a Bengaluru office, pick 180 to 240 GSM pique or interlock in combed or Supima cotton</h1>
+   <p>Every knit is one yarn pulled through loops of itself; every woven shirt is two sets of yarn crossing over and under. How the loops or crossings are arranged, how fine the yarn is and what fibre it is spun from decide whether a shirt is airy or structured, cool or warm, creased or crisp at 6 PM.</p>
+   <p>Heavy ottoman and French terry look sharp under air-conditioning but run warm on the commute. For shirts, twill and royal oxford resist creases best among pure cotton weaves.</p>
   </div>
-  <div class="scroll">
-   <table class="stack">
-    <thead><tr><th>Range</th><th>Feels like</th><th>Typical use</th></tr></thead>
+  <svg viewBox="0 0 560 420" role="img" aria-label="Magnified single jersey: V-shaped stitches in columns and rows, one stitch highlighted"><use href="#g-hero"/>
+   <g font-family="Instrument Sans,sans-serif" font-size="17" fill="#f4f1ea" font-weight="600">
+    <rect x="356" y="10" width="190" height="30" rx="6" fill="#262d78"/><text x="368" y="31">One stitch (loop)</text>
+    <path d="M360 40L300 120" stroke="#ff8b7d" stroke-width="3"/>
+    <rect x="14" y="376" width="226" height="30" rx="6" fill="#262d78"/><text x="26" y="397">Course: a row of loops</text>
+    <rect x="320" y="376" width="226" height="30" rx="6" fill="#262d78"/><text x="332" y="397">Wale: a column of loops</text>
+   </g>
+  </svg>
+ </div>
+ <div class="strip">
+  <div><b>180 to 240 GSM</b>Weight sweet spot for an air-conditioned office; stay under 200 if you spend time outdoors.</div>
+  <div><b>Pique or interlock</b>Best knits for office polos: breathable, structured, crease-resistant.</div>
+  <div><b>Twill or royal oxford</b>Pure cotton shirt weaves that crease least; poplin and linen crease most.</div>
+  <div><b>Combed, Supima, mercerised</b>Long, smooth fibres pill less, stay soft and hold creases less.</div>
+ </div>
+ <h2>Your shortlist</h2>
+ <div class="scroll"><table class="stack" id="short">
+  <thead><tr><th data-k="0">Item</th><th>Construction</th><th>Weight</th><th data-k="3">Price</th><th data-k="4">Commute comfort</th><th data-k="5">Office look</th><th data-k="6">Air-conditioning comfort</th><th data-k="7">Crease resistance</th><th>Verdict</th><th></th></tr></thead>
+  <tbody></tbody>
+ </table></div>
+ <p class="sm" style="margin-top:6px">Scores are estimates from fabric type and weight, not lab tests. Click a column heading to sort.</p>
+ <details class="acc"><summary><div class="sumtxt"><b>In-store checks</b><span>Five checks, two minutes: label, light, stretch, side seam, rub.</span></div></summary>
+  <div class="body"><ol class="steps">
+   <li><b>Read the label.</b> Composition, grams per square metre and "combed" or "Supima". No grams per square metre usually means a light fabric.</li>
+   <li><b>Hold it to the light.</b> Even, dense coverage with no thin patches means consistent knitting and decent weight.</li>
+   <li><b>Stretch and release.</b> Pull a hem sideways for five seconds. Slow recovery means it will bag at the collar and cuffs.</li>
+   <li><b>Check the side seam.</b> It should run straight down. A seam swinging to the front is spirality, which worsens after washing.</li>
+   <li><b>Rub a sleeve.</b> Rub inside and outside together for ten seconds. Fuzz now means pilling in a month.</li>
+  </ol></div>
+ </details>
+ <details class="acc"><summary><div class="sumtxt"><b>Reducing wrinkles in cotton</b><span>Knit over woven, heavier GSM, long-staple yarn, a non-iron finish or a small blend, and line-dry on hangers.</span></div></summary>
+  <div class="body">
+   <p><b>Construction:</b> knits crease far less than woven shirts. Among knits, ottoman, double knit, interlock and pique resist creases best; thin single jersey creases most. Among shirt weaves, twill, herringbone, royal oxford and seersucker crease least; poplin and linen most. Heavier fabric (above about 200 grams per square metre) creases less.</p>
+   <p><b>Yarn:</b> long-staple (Supima, Pima, Giza), combed or compact cotton, 2-ply yarn and mercerising all make smoother, more resilient fibres.</p>
+   <p><b>Finish:</b> "non-iron", "wrinkle-free" or "Permapress" shirts are 100% cotton treated with a resin that is heat-cured; they stay smooth all day but feel slightly less soft and breathe a little less. On brand websites, Arrow and Louis Philippe claim this for cotton shirts; Jockey calls its Supima tees "wrinkle-resistant"; Subtle says the Flow Tee needs "no ironing" (all checked 16-Dec-2026).</p>
+   <p><b>Blend:</b> cotton with 2 to 5% elastane, cotton-modal, cotton-lyocell or CVC (about 60% cotton, 40% polyester) all crease less. If a "wrinkle-free" shirt lists polyester, viscose or spandex, the blend is doing the work.</p>
+   <p><b>Care:</b> gentle spin around 800 revolutions per minute, take clothes out as soon as the wash ends, shake and dry polos and shirts on hangers and T-shirts flat, skip the tumble dryer, and use a handheld steamer in the morning.</p>
+  </div>
+ </details>
+</section>
+
+<section class="tab" id="t-knits" hidden>
+ <div class="bar">
+  <label>Search <input type="search" id="q-knits" placeholder="Name or use"></label>
+  <label>Sort by <select id="s-knits"><option value="">Airiest to most structured</option><option value="7">Airflow</option><option value="8">Shape hold</option><option value="9">Air-conditioning comfort</option><option value="11">Crease resistance</option><option value="1">Name</option></select></label>
+  <label><input type="checkbox" id="o-knits"> Office-ready only (air-conditioning comfort 4 or more)</label>
+  <label><input type="checkbox" class="showb" checked> Show brand links</label>
+  <span class="count" id="c-knits"></span>
+ </div>
+ <div class="hd"><span>Drawing</span><span>Knit and typical weight</span><span>Airflow</span><span>Shape hold</span><span>Air-conditioning comfort</span><span>Crease resistance</span><span>Verdict</span><span></span></div>
+ <div id="l-knits"></div>
+</section>
+
+<section class="tab" id="t-wovens" hidden>
+ <div class="bar">
+  <label>Search <input type="search" id="q-wovens" placeholder="Name or use"></label>
+  <label>Sort by <select id="s-wovens"><option value="">Lightest to heaviest</option><option value="7">Airflow</option><option value="8">Shape hold</option><option value="9">Air-conditioning comfort</option><option value="11">Crease resistance</option><option value="1">Name</option></select></label>
+  <label><input type="checkbox" id="o-wovens"> Office-ready only (air-conditioning comfort 4 or more)</label>
+  <label><input type="checkbox" class="showb" checked> Show brand links</label>
+  <span class="count" id="c-wovens"></span>
+ </div>
+ <p class="sm">Woven fabric crosses warp yarns (running down) with weft yarns (running across). It does not stretch unless elastane is added, holds a collar sharply and, in light weights, breathes better than most knits. Shirtings are usually about 90 to 150 grams per square metre; linen and flannel run heavier. Oxford comes in three versions: classic, finer pinpoint and patterned royal oxford.</p>
+ <div class="hd"><span>Drawing</span><span>Weave and typical weight</span><span>Airflow</span><span>Shape hold</span><span>Air-conditioning comfort</span><span>Crease resistance</span><span>Verdict</span><span></span></div>
+ <div id="l-wovens"></div>
+</section>
+
+<section class="tab" id="t-yarn" hidden>
+ <details class="acc" open><summary><div class="sumtxt"><b>Weight (GSM)</b><span>180 to 240 grams per square metre suits a full day in air-conditioning; under 200 for outdoors. Weight is not quality.</span></div></summary>
+  <div class="body two">
+   <svg viewBox="0 0 560 190" role="img" aria-label="Fabric thickness at 120, 160, 200, 240 and 320 grams per square metre"><use href="#g-weights"/></svg>
+   <div class="scroll"><table class="stack">
+    <thead><tr><th>Range (grams per square metre)</th><th>Feels like</th><th>Typical use</th></tr></thead>
     <tbody>
-     <tr><td>120 to 160</td><td>Thin, drapey, slightly sheer in light colours</td><td>Undershirts, summer tees, slub tees</td></tr>
-     <tr><td>160 to 200</td><td>Everyday tee weight, soft, light</td><td>Most basic and Supima tees</td></tr>
+     <tr><td>120 to 160</td><td>Thin, drapey, slightly sheer in light colours</td><td>Undershirts, summer and slub tees</td></tr>
+     <tr><td>160 to 200</td><td>Everyday tee weight, soft and light</td><td>Most basic and Supima tees</td></tr>
      <tr><td>200 to 240</td><td>Substantial, opaque, smooth hang</td><td>Polos, premium and interlock tees</td></tr>
      <tr><td>240 to 300</td><td>Dense, boxy, holds its own shape</td><td>Heavyweight and ottoman tees</td></tr>
      <tr><td>300 and up</td><td>Sweatshirt weight</td><td>French terry, fleece, hoodies</td></tr>
     </tbody>
-   </table>
+   </table></div>
   </div>
- </div>
-</section>
-
-<section class="band alt" id="yarn">
- <div class="wrap">
-  <h2>The yarn matters as much as the knit</h2>
-  <div class="two">
+ </details>
+ <details class="acc"><summary><div class="sumtxt"><b>Ply and yarn count</b><span>2-ply is stronger, smoother and pills less; higher count (Ne) means finer yarn, 30s is standard, 40s fine.</span></div></summary>
+  <div class="body two">
+   <svg viewBox="0 0 420 170" role="img" aria-label="A single spun yarn compared with two yarns twisted together"><use href="#g-ply"/></svg>
    <div>
-    <h3>Single ply versus two ply</h3>
-    <svg viewBox="0 0 420 150" width="100%" role="img" aria-label="A single yarn compared with two yarns twisted together">
-     <g fill="none" stroke-linecap="round">
-      <path d="M20 45 C80 25 140 65 200 45 S320 25 400 45" stroke="var(--ind)" stroke-width="10"/>
-      <path d="M20 115 C60 95 100 135 140 115 S220 95 260 115 S340 135 400 115" stroke="var(--ind)" stroke-width="9"/>
-      <path d="M20 115 C60 135 100 95 140 115 S220 135 260 115 S340 95 400 115" stroke="var(--red)" stroke-width="9"/>
-     </g>
-     <text x="20" y="20" fill="currentColor" font-size="14">1 ply: one spun strand</text>
-     <text x="20" y="148" fill="currentColor" font-size="14">2 ply: two strands twisted together</text>
-    </svg>
-    <p>One ply is a single spun strand: lighter, softer, cheaper, the default for most tees. Two ply twists two finer strands together: rounder, stronger, smoother and less prone to twisting or pilling, but slightly heavier and costlier. Labels often write it as a count, for example "2/40s", meaning two strands of 40s yarn.</p>
-    <h3>Yarn count (Ne)</h3>
-    <p>The English cotton count (Ne) tells you fineness: the higher the number, the finer the yarn. 20s is coarse and sturdy, 30s is the usual T-shirt yarn, 40s is fine and smooth, and 60s and above is luxury territory. A 2/40s yarn is roughly as thick as a single 20s, but far smoother.</p>
-   </div>
-   <div>
-    <h3>Cotton grades and finishes</h3>
-    <div class="scroll"><table class="stack">
-     <thead><tr><th>Term</th><th>What it means</th><th>What you notice</th></tr></thead>
-     <tbody>
-      <tr><td>Carded cotton</td><td>Fibres brushed straight, short fibres left in</td><td>Fuzzier, pills sooner, cheapest</td></tr>
-      <tr><td>Combed cotton</td><td>Extra combing removes short fibres</td><td>Smoother, softer, lasts longer; the baseline for a good tee</td></tr>
-      <tr><td>Compact cotton</td><td>Spinning method that tucks in loose fibre ends</td><td>Less hairiness, cleaner surface, less pilling</td></tr>
-      <tr><td>Pima and Supima</td><td>Extra-long-staple cotton; Supima is the trademark for American-grown Pima</td><td>Silky, strong, keeps colour and softness over many washes. Examples: <a href="https://www.jockey.in/collections/supima-cotton-t-shirts-new-arrival" target="_blank" rel="noopener">Jockey Supima tees</a>, <a href="https://subtlestore.com/products/the-flow-tee" target="_blank" rel="noopener">Subtle Flow Tee</a></td></tr>
-      <tr><td>Egyptian (Giza)</td><td>Extra-long-staple cotton from Egypt</td><td>Similar to Pima; genuineness varies widely</td></tr>
-      <tr><td>Mercerised</td><td>Yarn or fabric treated in caustic soda under tension</td><td>Slight sheen, cool dry hand, sharper colour, crisper look; common on premium polos. Example: <a href="https://subtlestore.com/products/the-flow-tee" target="_blank" rel="noopener">Subtle Flow Tee</a>, mercerised Supima polo, 240 GSM, ₹3,500</td></tr>
-      <tr><td>Bio-washed</td><td>Enzyme wash that removes surface fuzz</td><td>Softer first wear, delays pilling</td></tr>
-     </tbody>
-    </table></div>
+    <p>One ply is a single spun strand: lighter, softer, cheaper, the default for most tees. Two ply twists two finer strands together: rounder, stronger, smoother and less prone to twisting or pilling, but slightly heavier and costlier. Labels often write it as a count such as "2/40s", meaning two strands of 40s yarn.</p>
+    <p>The English cotton count (Ne) measures fineness: higher is finer. 20s is coarse and sturdy, 30s is the usual T-shirt yarn, 40s is fine and smooth, and 60s and above is luxury. A 2/40s yarn is roughly as thick as a single 20s, but far smoother.</p>
    </div>
   </div>
- </div>
+ </details>
+ <details class="acc"><summary><div class="sumtxt"><b>Cotton grades and finishes</b><span>Combed is the minimum for office wear; Supima and mercerised feel best and crease least.</span></div></summary>
+  <div class="body"><div class="scroll"><table class="stack">
+   <thead><tr><th>Term</th><th>What it means</th><th>What you notice</th></tr></thead>
+   <tbody>
+    <tr><td>Carded cotton</td><td>Fibres brushed straight, short fibres left in</td><td>Fuzzier, pills sooner, cheapest</td></tr>
+    <tr><td>Combed cotton</td><td>Extra combing removes short fibres</td><td>Smoother, softer, lasts longer</td></tr>
+    <tr><td>Compact cotton</td><td>Spinning method that tucks in loose fibre ends</td><td>Less hairiness, cleaner surface, less pilling</td></tr>
+    <tr><td>Pima and Supima</td><td>Extra-long-staple cotton; Supima is the trademark for American-grown Pima</td><td>Silky, strong, keeps colour and softness.<br>Examples: <a href="https://www.jockey.in/collections/supima-cotton-t-shirts-new-arrival" target="_blank" rel="noopener">Jockey Supima tees</a>, <a href="https://subtlestore.com/products/the-flow-tee" target="_blank" rel="noopener">Subtle Flow Tee</a></td></tr>
+    <tr><td>Egyptian (Giza)</td><td>Extra-long-staple cotton from Egypt</td><td>Similar to Pima; genuineness varies widely</td></tr>
+    <tr><td>Mercerised</td><td>Yarn or fabric treated in caustic soda under tension</td><td>Slight sheen, cool dry hand, sharper colour, crisper look.<br>Example: <a href="https://subtlestore.com/products/the-flow-tee" target="_blank" rel="noopener">Subtle Flow Tee</a>, mercerised Supima polo, 240 GSM, ₹3,500</td></tr>
+    <tr><td>Bio-washed</td><td>Enzyme wash that removes surface fuzz</td><td>Softer first wear, delays pilling</td></tr>
+    <tr><td>Non-iron or wrinkle-free</td><td>Resin applied to cotton, then heat-cured</td><td>Smooth all day; slightly less soft and breathable</td></tr>
+   </tbody>
+  </table></div></div>
+ </details>
 </section>
 
-<section class="band" id="fibres">
- <div class="wrap">
-  <h2>Fibre blends: cotton breathes, synthetics hold shape</h2>
-  <p>Each row shows how a fibre behaves on the two things that matter in a Bengaluru office: handling sweat on the way in, and staying neat at the desk.</p>
-  <div class="cmp" id="fibrebars"></div>
-  <div class="scroll" style="margin-top:22px"><table class="stack">
-   <thead><tr><th>Fibre</th><th>Feel</th><th>Pros</th><th>Cons</th><th>Where to see it</th></tr></thead>
-   <tbody id="fibretab"></tbody>
-  </table></div>
-  <p style="margin-top:14px">Common blends: <span class="k">cotton with 3 to 5% elastane</span> for a fitted tee that recovers its shape; <span class="k">cotton and modal 50/50</span> for a softer, drapier, cooler-touch tee; <span class="k">CVC (chief value cotton, roughly 60% cotton and 40% polyester)</span> for polos that wrinkle less and dry faster; <span class="k">polyester performance polos</span> for sport, which feel clammy at a desk once sweat cools.</p>
- </div>
+<section class="tab" id="t-fibres" hidden>
+ <div class="scroll"><table class="stack" id="fib">
+  <thead><tr><th></th><th data-k="0">Fibre</th><th data-k="1">Sweat handling</th><th data-k="2">Stays neat</th><th>Feel</th><th>Pros</th><th>Cons</th><th>Where to see it</th><th></th></tr></thead>
+  <tbody></tbody>
+ </table></div>
+ <details class="acc"><summary><div class="sumtxt"><b>Common blends</b><span>Cotton with 3 to 5% elastane for fitted tees; cotton-modal for drape; CVC for crease-free polos.</span></div></summary>
+  <div class="body"><p><b>Cotton with 3 to 5% elastane:</b> a fitted tee that recovers its shape.<br><b>Cotton and modal 50/50:</b> softer, drapier, cooler-touch tee.<br><b>CVC (chief value cotton, roughly 60% cotton and 40% polyester):</b> polos that wrinkle less and dry faster.<br><b>Polyester performance polos:</b> for sport; they feel clammy at a desk once sweat cools.</p></div>
+ </details>
 </section>
 
-<section class="band" id="shortlist">
- <div class="wrap">
-  <h2>Your shortlist, read through this guide</h2>
-  <p>Specifications are as you noted them; confirm grams per square metre and composition on each product page or label before buying.</p>
-  <div class="grid">
-   <div class="pick">
-    <span class="tag">Ottoman knit</span><span class="tag">240 or 260 GSM</span>
-    <h3><a href="https://subtlestore.com/products/the-cloud-tee-240" target="_blank" rel="noopener">Subtle Cloud Tee</a></h3>
-    <div class="p">₹2,350 / ₹2,500</div>
-    <p>Horizontal ribs and heavy weight give a structured, almost knitwear look that will stay crisp all day under air-conditioning. It is the warmest of the three, so expect it to feel heavy on a warm afternoon commute (Bengaluru highs reach about 33 to 35 °C in March to May). The 240 version is the more versatile choice for year-round wear. Subtle also sells the <a href="https://subtlestore.com/products/the-flow-tee" target="_blank" rel="noopener">Flow Tee</a>, a mercerised Supima polo at 240 GSM for ₹3,500, which will feel cooler and smoother than the ottoman.</p>
-   </div>
-   <div class="pick">
-    <span class="tag">"Dual knit"</span><span class="tag">210 GSM</span><span class="tag">100% cotton</span>
-    <h3><a href="https://saadaa.in/pages/men-showcase" target="_blank" rel="noopener">Saadaa polo</a></h3>
-    <div class="p">₹999</div>
-    <p>"Dual knit" is a brand term rather than a standard textile name; it usually means a double-jersey construction such as interlock, smooth on both faces. At 210 GSM it sits right in the office sweet spot: opaque, structured, still breathable. Check whether the surface is smooth (interlock) or textured (pique); pique breathes slightly better.</p>
-   </div>
-   <div class="pick">
-    <span class="tag">Supima cotton</span><span class="tag">Likely single jersey</span>
-    <h3><a href="https://www.jockey.in/collections/supima-cotton-t-shirts-new-arrival" target="_blank" rel="noopener">Jockey IM21</a></h3>
-    <div class="p">₹799</div>
-    <p>Extra-long-staple Supima yarn means a soft, smooth tee that keeps its feel over many washes, and it is the coolest of the three for the commute. A lighter jersey will drape rather than hold structure, so it reads more casual. Its weight was not noted; check the label.</p>
-   </div>
-  </div>
-  <div class="cmp" id="shortbars" style="margin-top:24px"></div>
-  <p class="use" style="margin-top:8px">Bars are estimates from fabric type and weight, not lab tests.</p>
+<section class="tab" id="t-graphics" hidden>
+ <div class="bar">
+  <div class="chips" id="gchips"></div>
+  <span class="count" id="c-graphics"></span>
  </div>
+ <p class="sm">Every drawing is generated by <code>graphics.js</code> from yarn geometry: knits from interlocking loops, weaves from warp and weft crossing in the real weave order. Copy SVG puts a stand-alone drawing on the clipboard for reports or slides.</p>
+ <div class="gal" id="gal"></div>
 </section>
 
-<section class="band alt" id="check">
- <div class="wrap">
-  <h2>Five checks before you pay</h2>
-  <ol class="steps">
-   <li><span class="k">Read the label.</span> Composition, grams per square metre and "combed" or "Supima". No grams per square metre listed usually means a light fabric.</li>
-   <li><span class="k">Hold it to the light.</span> Even, dense coverage with no thin patches means consistent knitting and decent weight.</li>
-   <li><span class="k">Stretch and release.</span> Pull a hem sideways for five seconds. It should spring back fully; slow recovery means it will bag at the collar and cuffs.</li>
-   <li><span class="k">Check the side seam.</span> It should run straight down. A seam that swings toward the front is spirality, which worsens after washing.</li>
-   <li><span class="k">Rub a sleeve.</span> Rub inside and outside together for ten seconds. Fuzz or tiny balls now means pilling in a month.</li>
-  </ol>
- </div>
+<section class="tab" id="t-revisions" hidden>
+ <div id="revs"></div>
 </section>
+</main>
 
-<footer class="band">
- <div class="wrap">
-  <p>Fabric and knit guide. Updated 15-Dec-2026 07:38 IST. Brand links were opened and checked on 15-Dec-2026; product pages can sell out or move, and a sold-out note means the page opened but that item had no stock that day. Grams per square metre ranges and ratings are typical values; individual brands vary. Bengaluru temperatures are approximate long-term averages.</p>
- </div>
-</footer>
-
+<script src="graphics.js"></script>
 <script>
 {
-const NS='http://www.w3.org/2000/svg';
-/* hero: magnified jersey stitches */
-const h=document.getElementById('hero');
-let s='';
-const cols=7,rows=6,w=70,ht=56,ox=35,oy=40;
-for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){
- const x=ox+c*w,y=oy+r*ht,hl=(c===3&&r===2);
- const col=hl?'#ff8b7d':'#f4f1ea';
- s+=`<path d="M${x+4} ${y} C${x+10} ${y+30} ${x+24} ${y+46} ${x+33} ${y+60}" fill="none" stroke="${col}" stroke-width="15" stroke-linecap="round" opacity="${hl?1:.9}"/>`;
- s+=`<path d="M${x+62} ${y} C${x+56} ${y+30} ${x+42} ${y+46} ${x+33} ${y+60}" fill="none" stroke="${col}" stroke-width="15" stroke-linecap="round" opacity="${hl?1:.75}"/>`;
-}
-s+=`<g font-family="Instrument Sans,sans-serif" font-size="15" fill="#f4f1ea">
-<rect x="249" y="136" width="300" height="0" />
-<line x1="300" y1="170" x2="440" y2="10" stroke="#ff8b7d" stroke-width="2"/>
-<text x="446" y="22">one stitch</text>
-<line x1="30" y1="395" x2="530" y2="395" stroke="#b9bde6" stroke-width="2"/>
-<text x="200" y="415">course: a row of loops</text>
-<line x1="20" y1="40" x2="20" y2="380" stroke="#b9bde6" stroke-width="2"/>
-<text x="0" y="0" transform="translate(14 330) rotate(-90)">wale: a column</text>
-</g>`;
-h.innerHTML=s;
+const G=window.FabricGraphics;
+document.getElementById('sprite').innerHTML=G.sprite();
+const ISSUES='https://github.com/Santhosh-Kumar-H-O/fabrics/issues/new',VER='Version 5 · 16-Dec-2026 17:57 IST';
+const flag=item=>`<a class="flag" target="_blank" rel="noopener" title="Report an error or suggest a change" aria-label="Report an issue with ${item}" href="${ISSUES}?title=${encodeURIComponent('Fabric guide feedback: '+item)}&body=${encodeURIComponent('Page: Fabric and knit guide, '+VER+'\nItem: '+item+'\n\nWhat is wrong or missing:\n')}">⚑</a>`;
+const use=(id,label)=>{const g=G.list.find(x=>x.id===id);return `<svg viewBox="0 0 ${g.w} ${g.h}" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label} drawing"><use href="#g-${id}"/></svg>`};
+const meter=v=>`<span class="m" title="${v} of 5">${[1,2,3,4,5].map(i=>`<s class="${i<=v?'on':''}"></s>`).join('')}</span>`;
+const lk=(u,t)=>`<a href="${u}" target="_blank" rel="noopener">${t}</a>`;
 
-/* swatch drawings */
-const sw={
-jersey:()=>{let o='';for(let r=0;r<7;r++)for(let c=0;c<26;c++){const x=c*16,y=r*22;o+=`<path d="M${x+2} ${y} L${x+8} ${y+20} L${x+14} ${y}" fill="none" stroke="var(--ind)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>`}return o},
-slub:()=>{let o=sw.jersey();[[20,80,180],[60,30,120],[100,210,160],[128,40,90],[40,260,140],[85,320,110]].forEach(([y,x,l])=>o+=`<path d="M${x} ${y} h${l}" stroke="var(--red)" stroke-width="7" stroke-linecap="round" opacity=".55"/>`);return o},
-interlock:()=>{let o='';for(let r=0;r<10;r++)for(let c=0;c<40;c++){const x=c*10+(r%2?5:0),y=r*15;o+=`<path d="M${x+1} ${y} L${x+5} ${y+13} L${x+9} ${y}" fill="none" stroke="var(--ind)" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>`}return o},
-double:()=>{let o=`<rect x="0" y="0" width="420" height="150" fill="var(--ind)" opacity=".10"/>`;for(let r=0;r<5;r++)for(let c=0;c<30;c++){const x=c*14,y=r*30+6;o+=`<path d="M${x+2} ${y} L${x+7} ${y+12} L${x+12} ${y}" fill="none" stroke="var(--ind)" stroke-width="3" stroke-linecap="round"/><path d="M${x+2} ${y+28} L${x+7} ${y+16} L${x+12} ${y+28}" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" opacity=".7"/>`}return o},
-rib:()=>{let o='';for(let c=0;c<22;c++){const x=c*20;o+=c%2?`<rect x="${x}" y="0" width="20" height="150" fill="var(--ind)" opacity=".12"/>`:`<rect x="${x+2}" y="0" width="16" height="150" rx="8" fill="var(--ind)" opacity=".75"/><rect x="${x+5}" y="0" width="4" height="150" fill="#fff" opacity=".25"/>`}return o},
-pique:()=>{let o='';for(let r=0;r<8;r++)for(let c=0;c<22;c++){const x=c*20+(r%2?10:0),y=r*20;o+=`<path d="M${x} ${y+10} L${x+10} ${y} L${x+20} ${y+10} L${x+10} ${y+20} Z" fill="var(--ind)" opacity=".8"/><circle cx="${x+10}" cy="${y+10}" r="3.2" fill="var(--card)"/>`}return o},
-ottoman:()=>{let o='';for(let r=0;r<8;r++){const y=r*20;o+=`<rect x="0" y="${y+2}" width="420" height="15" rx="7.5" fill="var(--ind)" opacity=".8"/><rect x="0" y="${y+5}" width="420" height="3" fill="#fff" opacity=".3"/>`}return o},
-waffle:()=>{let o='';for(let r=0;r<6;r++)for(let c=0;c<17;c++){const x=c*26,y=r*26;o+=`<rect x="${x}" y="${y}" width="26" height="26" fill="var(--ind)" opacity=".8"/><rect x="${x+5}" y="${y+5}" width="16" height="16" rx="2" fill="var(--card)" opacity=".85"/><rect x="${x+5}" y="${y+5}" width="16" height="5" fill="var(--ind)" opacity=".25"/>`}return o},
-terry:()=>{let o='';for(let r=0;r<7;r++)for(let c=0;c<13;c++){const x=c*16,y=r*22;o+=`<path d="M${x+2} ${y} L${x+8} ${y+20} L${x+14} ${y}" fill="none" stroke="var(--ind)" stroke-width="4" stroke-linecap="round" opacity=".85"/>`}
- for(let r=0;r<7;r++)for(let c=0;c<11;c++){const x=212+c*19+(r%2?9:0),y=r*22+4;o+=`<path d="M${x} ${y+16} C${x} ${y-4} ${x+14} ${y-4} ${x+14} ${y+16}" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round" opacity=".75"/>`}
- o+=`<line x1="208" y1="0" x2="208" y2="150" stroke="var(--ink)" stroke-width="2"/><rect x="6" y="122" width="46" height="22" rx="4" fill="var(--card)"/><text x="12" y="138" font-size="13" fill="var(--ink)">face</text><rect x="214" y="122" width="76" height="22" rx="4" fill="var(--card)"/><text x="220" y="138" font-size="13" fill="var(--ink)">loop back</text>`;return o}
-};
-
-
-/* brand links, opened and checked 15-Dec-2026 */
+/* brand links, opened and checked 15-Dec-2026 and 16-Dec-2026 */
 const L={
 jersey:[['Jockey','Supima cotton tees, men','https://www.jockey.in/collections/supima-cotton-t-shirts-new-arrival'],['Uniqlo India','T-shirt range incl. Supima crew neck','https://www.uniqlo.com/in/en/special-feature/t-shirts/men'],['DaMENSCH','combed and Supima cotton tees','https://www.damensch.com/men/t-shirts']],
 slub:[['U.S. Polo Assn.','Pure cotton jersey slub tee','https://uspoloassn.in/products/pure-cotton-jersey-slub-t-shirt-4x3cju129eq']],
@@ -294,93 +276,130 @@ waffle:[['DaMENSCH','Waffle T-shirts, cotton-polyester','https://www.damensch.co
 terry:[['adidas India','Trefoil Essentials French terry crew, 100% cotton','https://www.adidas.co.in/trefoil-essentials-french-terry-crew-sweatshirt/JW3598.html'],['Tee Talkies','Terry oversized tee, 260 GSM','https://teetalkies.com/products/plain-t-shirts-oversized-terry-cotton-jade']],
 poplin:[['Bombay Shirt Company','Poplin shirts','https://bombayshirts.com/collections/poplin-shirts']],
 oxford:[['Kingdom Of White','Replay button-down, 100% cotton oxford, ₹1,999','https://shop.broadwaylive.in/products/white-solid-oxford-button-down-shirt'],['Bombay Shirt Company','Oxford shirts','https://bombayshirts.com/collections/oxfords'],['U.S. Polo Assn.','Tailored fit oxford (purple sold out)','https://uspoloassn.in/products/menswear-tailored-fit-oxford-shirt-d6fja6fiimc']],
-twill:[['H&M India','Regular fit twill shirt, men','https://www2.hm.com/en_in/productpage.1231406002.html'],['Bombay Shirt Company','Twill shirts','https://bombayshirts.com/collections/twill-shirts'],['U.S. Polo Assn.','Solid twill shirt (sold out)','https://uspoloassn.in/products/menswear-solid-regular-fit-twill-shirt-3qzi5m1dg2u']],
 pinpoint:[['Bombay Shirt Company','Oxford collection (pinpoint shown where offered)','https://bombayshirts.com/collections/oxfords']],
 royalox:[['Kingdom Of White','Laze shirt, 100% cotton royal oxford weave, ₹1,999','https://shop.broadwaylive.in/products/laze-100-cotton-shirt-royal-oxford-weave']],
+twill:[['H&M India','Regular fit twill shirt, men','https://www2.hm.com/en_in/productpage.1231406002.html'],['Bombay Shirt Company','Twill shirts','https://bombayshirts.com/collections/twill-shirts'],['U.S. Polo Assn.','Solid twill shirt (sold out)','https://uspoloassn.in/products/menswear-solid-regular-fit-twill-shirt-3qzi5m1dg2u']],
 herring:[['Bombay Shirt Company','Herringbone shirts','https://bombayshirts.com/collections/herringbone-shirts']],
-dobby:[['U.S. Polo Assn.','Dobby regular fit shirt (sold out)','https://uspoloassn.in/products/menswear-dobby-regular-fit-shirt-lhi5vs1klsr']],
+dobby:[['Arrow','Dobby shirt, 100% cotton, wrinkle-free, on AJIO','https://www.ajio.com/arrow-men-dobby-textured-shirt/p/469809826_blue'],['U.S. Polo Assn.','Dobby regular fit shirt (sold out)','https://uspoloassn.in/products/menswear-dobby-regular-fit-shirt-lhi5vs1klsr']],
 linen:[['Andamen','European linen shirt, on Nykaa Fashion','https://www.nykaafashion.com/andamen-essential-white-linen-shirt/p/12342826'],['J.Crew India','Linen shirts','https://www.jcrew.com/in/plp/mens/categories/clothing/shirts/linen'],['Bombay Shirt Company','Made-to-measure linen','https://bombayshirts.com/collections/custom-linen-shirts']],
 chambray:[['U.S. Polo Assn.','Indigo chambray shirt, 100% cotton','https://uspoloassn.in/products/indigo-classic-solid-chambray-shirt-wdh3gx7dxza'],['Pantaloons (Peregrine)','Chambray resort shirt, linen-cotton','https://www.pantaloons.com/p/blue-chambray-resort-shirt-1141572.html']],
 denim:[['Levi\'s India','Denim shirt (sold out)','https://levi.in/products/mens-solid-regular-fit-denim-shirt-176210267'],['Bombay Shirt Company','Denim shirts','https://bombayshirts.com/collections/denim-shirts']],
 seer:[['Puma India','Seersucker relaxed fit shirt (sold out)','https://in.puma.com/in/en/pd/wardrobe-essentials-mens-seersucker-relaxed-fit-shirt/629663']],
 flannel:[['Bombay Shirt Company','Flannel shirts','https://bombayshirts.com/collections/flannels']]
 };
-const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const brands=k=>{const a=L[k]||[];return `<div class="br"><span class="k">Brands that use it:</span> `+(a.length?a.map(b=>`<a href="${esc(b[2])}" target="_blank" rel="noopener">${esc(b[0])}</a> <small>${esc(b[1])}</small>`).join('<br>'):'<small></small>')+'</div>'};
-/* fabrics: [id, name, swatch, gsm, look, pros, cons, airflow, shape, ac, use] */
-const F=[
-['jersey','Single jersey','jersey','140 to 200 GSM','Smooth face of tiny V columns; back shows small loops. Light, soft, drapes on the body.',['Most breathable knit, cool and quick to feel dry','Soft, cheap to make, takes prints well'],['Thin and clingy at low weights, can look casual','Edges curl and side seams can twist after washing'],5,2,3,'The standard T-shirt. Pick 180+ GSM combed or Supima for office wear.'],
-['slub','Slub jersey','slub','120 to 170 GSM','Jersey knitted from yarn with deliberate thick and thin patches, giving a streaky, textured, lived-in look.',['Very airy and light, interesting texture','Hides small creases'],['Thin spots can wear through sooner','Reads weekend-casual, not office'],5,1,2,'Casual and summer tees, Henleys.'],
-['interlock','Interlock','interlock','180 to 260 GSM','Two rib layers knitted into each other, so both sides look like the smooth jersey face. Dense, soft, slightly spongy.',['Does not curl, looks smooth and premium','Opaque, stable, hangs neatly'],['Warmer than single jersey of the same yarn','Less stretch; snags show as ladders'],3,4,5,'Premium tees and smooth polos. Often what brands call "double knit" or "dual knit".'],
-['double','Double knit (double jersey)','double','200 to 300 GSM','The family name for any knit made on two needle beds; the fabric is two connected layers. Interlock is the best-known member.',['Thick, structured, almost like a light woven','Holds shape and resists wrinkles'],['Least airy of the smooth knits','Heavier and pricier'],3,5,5,'Structured polos, smart tees, blazers in knit form.'],
-['rib','Rib knit','rib','180 to 260 GSM','Alternating raised and sunk vertical lines (1x1 or 2x2). Looks the same on both sides.',['Very stretchy across the body and springs back','Fitted, flattering lines'],['Clings to the body, can look tight','Heavier ribs can feel warm'],4,3,4,'Collars, cuffs, fitted tees, vests.'],
-['pique','Pique','pique','180 to 240 GSM','Small raised diamond or honeycomb cells with tiny pores, the classic polo surface. Double pique is a denser version.',['Textured surface lifts off the skin so air moves','Structured, hides sweat marks, collar stays crisp'],['Slightly rougher hand than jersey','Can shrink if poorly pre-treated'],4,4,4,'The classic polo; the best all-round office knit for warm weather.'],
-['ottoman','Ottoman','ottoman','220 to 300 GSM','Bold horizontal ribs running across the body. Thick, firm, with a knitwear look.',['Very structured, sharp and modern look','Holds shape, resists wrinkles, opaque'],['Warm; traps heat outdoors','Heavy when wet, slower to dry'],2,5,5,'Premium smart tees, overshirts. Best for full days in air-conditioning.'],
-['waffle','Waffle (thermal)','waffle','180 to 280 GSM','A grid of square pockets. Feels textured and lofty.',['Pockets lift fabric off skin','Interesting texture without a print'],['Pockets trap air, so it insulates; warm outdoors','Can stretch out and lose shape'],3,3,4,'Thermal tops, Henleys, lounge and winter layers.'],
-['terry','French terry','terry','220 to 350 GSM','Smooth jersey face; back is covered in small soft loops that soak up moisture.',['Absorbent, comfortable, easy layering','Lighter than fleece'],['Too warm for a Bengaluru afternoon','Bulky; loops can snag'],2,4,4,'Sweatshirts, joggers, a cardigan for a cold office.']
+/* id, name, weight, look, pros, cons, use, airflow, shape, ac, verdict, crease */
+const KN=[
+['jersey','Single jersey','140 to 200 GSM','Smooth face of tiny V columns; back shows small loops. Light, soft, drapes on the body.',['Most breathable knit, cool and quick to feel dry','Soft, cheap to make, takes prints well'],['Thin and clingy at low weights, can look casual','Edges curl and side seams can twist after washing'],'The standard T-shirt. Pick 180+ GSM combed or Supima for office wear.',5,2,3,'Coolest everyday knit; choose 180 GSM or more in combed or Supima for office.',3],
+['slub','Slub jersey','120 to 170 GSM','Jersey knitted from yarn with deliberate thick and thin patches, giving a streaky, textured look.',['Very airy and light, interesting texture','Hides small creases'],['Thin spots can wear through sooner','Reads weekend-casual, not office'],'Casual and summer tees, Henleys.',5,1,2,'Airy and textured, but weekend-casual.',3],
+['interlock','Interlock','180 to 260 GSM','Two rib layers knitted into each other, so both sides look like the smooth jersey face. Dense, soft, slightly spongy.',['Does not curl, looks smooth and premium','Opaque, stable, hangs neatly'],['Warmer than single jersey of the same yarn','Less stretch; snags show as ladders'],'Premium tees and smooth polos; often what brands call "double knit" or "dual knit".',3,4,5,'Smooth on both sides, opaque, holds shape; slightly warmer.',4],
+['double','Double knit (double jersey)','200 to 300 GSM','The family name for any knit made on two needle beds: two connected layers. Interlock is the best-known member.',['Thick, structured, almost like a light woven','Holds shape and resists wrinkles'],['Least airy of the smooth knits','Heavier and pricier'],'Structured polos, smart tees, knit blazers.',3,5,5,'Most structured smooth knit; best indoors under air-conditioning.',5],
+['rib','Rib knit','180 to 260 GSM','Alternating raised and sunk vertical lines (1x1 or 2x2). Looks the same on both sides.',['Very stretchy across the body and springs back','Fitted, flattering lines'],['Clings to the body, can look tight','Heavier ribs can feel warm'],'Collars, cuffs, fitted tees, vests.',4,3,4,'Stretchy and fitted; collars, cuffs and fitted tees.',4],
+['pique','Pique','180 to 240 GSM','Small raised diamond or honeycomb cells with tiny pores, the classic polo surface. Double pique is denser.',['Textured surface lifts off the skin so air moves','Structured, hides sweat marks, collar stays crisp'],['Slightly rougher hand than jersey','Can shrink if poorly pre-treated'],'The classic polo; the best all-round office knit for warm weather.',4,4,4,'Best all-round office polo for warm weather.',4],
+['ottoman','Ottoman','220 to 300 GSM','Bold horizontal ribs running across the body. Thick, firm, with a knitwear look.',['Very structured, sharp and modern look','Holds shape, resists wrinkles, opaque'],['Warm; traps heat outdoors','Heavy when wet, slower to dry'],'Premium smart tees, overshirts. Best for full days in air-conditioning.',2,5,5,'Sharpest look indoors; warm on the commute.',5],
+['waffle','Waffle (thermal)','180 to 280 GSM','A grid of square pockets. Feels textured and lofty.',['Pockets lift fabric off skin','Texture without a print'],['Pockets trap air, so it insulates; warm outdoors','Can stretch out and lose shape'],'Thermal tops, Henleys, lounge and winter layers.',3,3,4,'Textured and insulating; better for cool offices.',4],
+['terry','French terry','220 to 350 GSM','Smooth jersey face; back covered in small soft loops that soak up moisture.',['Absorbent, comfortable, easy layering','Lighter than fleece'],['Too warm for a Bengaluru afternoon','Bulky; loops can snag'],'Sweatshirts, joggers, a layer for a cold office.',2,4,4,'Sweatshirt fabric; a layer for a cold office.',4]
 ];
-const bar=(l,v)=>`<div class="bar"><span>${l}</span><i><b style="width:${v*20}%"></b></i><span>${v}/5</span></div>`;
-document.getElementById('fabs').innerHTML=F.map(f=>`<article class="fab" id="f-${f[0]}">
-<svg viewBox="0 0 420 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${f[1]} swatch">${sw[f[2]]()}</svg>
-<div class="in"><h3>${f[1]}</h3><div class="gsm">Typical weight: ${f[3]}</div><p>${f[4]}</p>
-<div class="bars">${bar('Airflow',f[7])}${bar('Shape hold',f[8])}${bar('Air-conditioning comfort',f[9])}</div>
-<ul>${f[5].map(x=>`<li>${x}</li>`).join('')}${f[6].map(x=>`<li style="color:var(--red)">${x}</li>`).join('')}</ul>
-<p class="use"><span class="k">Use:</span> ${f[10]}</p>${brands(f[0])}</div></article>`).join('');
-
-/* woven swatches */
-let pid=0;
-const wv={
-plain:(a,b,s)=>{const id='pw'+(++pid);return `<defs><pattern id="${id}" width="${2*s}" height="${2*s}" patternUnits="userSpaceOnUse"><rect width="${2*s}" height="${2*s}" fill="${b}"/><rect x="${s}" width="${s}" height="${s}" fill="${a}"/><rect y="${s}" width="${s}" height="${s}" fill="${a}"/></pattern></defs><rect width="420" height="150" fill="url(#${id})"/>`},
-basket:()=>{let o=`<rect width="420" height="150" fill="#f4f1ea"/>`;for(let r=0;r<15;r++)for(let c=0;c<42;c++)if((r+c)%2)o+=`<rect x="${c*10}" y="${r*10}" width="10" height="10" fill="var(--ind)" opacity=".55"/><rect x="${c*10}" y="${r*10+4}" width="10" height="2" fill="#fff" opacity=".5"/>`;return o},
-twill:(col,bg)=>{let o=`<rect width="420" height="150" fill="${bg}"/>`;for(let i=-20;i<60;i++)o+=`<path d="M${i*12} 150 L${i*12+150} 0" stroke="${col}" stroke-width="6"/>`;return o},
-royal:()=>{let o=wv.basket();for(let i=-20;i<60;i++)o+=`<path d="M${i*16} 150 L${i*16+150} 0" stroke="#fff" stroke-width="2" opacity=".5"/>`;return o},
-herring:()=>{let o=`<rect width="420" height="150" fill="#e8e6df"/>`;for(let b=0;b<14;b++){const x=b*30;for(let y=-30;y<180;y+=9)o+=b%2?`<path d="M${x} ${y} l30 18" stroke="var(--ind)" stroke-width="4"/>`:`<path d="M${x} ${y+18} l30 -18" stroke="var(--ind)" stroke-width="4"/>`}return o},
-dobby:()=>{let o=wv.plain('var(--ind)','#cfd3f0',5);for(let r=0;r<6;r++)for(let c=0;c<14;c++)o+=`<rect x="${c*30+11}" y="${r*26+9}" width="8" height="8" fill="#fff" transform="rotate(45 ${c*30+15} ${r*26+13})"/>`;return o},
-linen:()=>{let o=`<rect width="420" height="150" fill="#d9cdb4"/>`;for(let y=2;y<150;y+=5)o+=`<path d="M0 ${y} H420" stroke="#b8a888" stroke-width="${1+(y*7%5)/2}"/>`;for(let x=3;x<420;x+=6)o+=`<path d="M${x} 0 V150" stroke="#efe6d2" stroke-width="${1+(x*3%4)/2}" opacity=".7"/>`;[[30,40,90],[200,90,70],[120,120,60],[300,30,80]].forEach(([x,y,l])=>o+=`<path d="M${x} ${y} h${l}" stroke="#a8977a" stroke-width="4" stroke-linecap="round"/>`);return o},
-chambray:()=>wv.plain('#4a6aa8','#f4f1ea',4),
-denim:()=>wv.twill('#2c4a86','#e9ecf5'),
-seer:()=>{let o=`<rect width="420" height="150" fill="#f4f6fb"/>`;for(let c=0;c<21;c++)if(c%2)o+=`<rect x="${c*20}" y="0" width="20" height="150" fill="#5b7bd0"/>`;else for(let y=0;y<150;y+=12)o+=`<path d="M${c*20} ${y+6} q10 -8 20 0" stroke="#c7cfe6" fill="none" stroke-width="2"/>`;return o},
-flannel:()=>{let o=`<rect width="420" height="150" fill="#7a2e2a"/>`;for(let c=0;c<6;c++)o+=`<rect x="${c*70+10}" y="0" width="28" height="150" fill="#1e2440" opacity=".55"/>`;for(let r=0;r<3;r++)o+=`<rect x="0" y="${r*50+15}" width="420" height="20" fill="#1e2440" opacity=".5"/><rect x="0" y="${r*50+23}" width="420" height="3" fill="#f4f1ea" opacity=".6"/>`;return o}
-};
-/* wovens: id, name, swatch, weight, look, pros, cons, airflow, shape, ac, use */
-const W=[
-['poplin','Poplin (broadcloth)',()=>wv.plain('var(--ind)','#dfe3f7',3),'Light, about 90 to 120 GSM','Tight one-over-one-under plain weave with fine yarn. Smooth, flat, slight sheen, crisp hand.',['Cool, light and very office-appropriate','Irons to a sharp finish'],['Wrinkles easily, can be sheer in white','Little give across the shoulders'],4,4,4,'Formal and business shirts. The default office shirt.'],
-['oxford','Oxford',wv.basket,'Medium, about 120 to 150 GSM','Basket weave: two or more thin warp yarns travel together over one thicker weft yarn, usually a coloured warp with a white weft, giving a soft, speckled, slightly nubby texture. The classic oxford cloth button-down (OCBD) has a soft roll to its collar.',['Durable, softens and looks better with washing','Smart-casual; hides creases and sweat better than poplin'],['Heavier and warmer than poplin','Too casual for formal suits'],3,4,4,'Button-down shirts for smart-casual office days; works with chinos or under a knit.'],
-['pinpoint','Pinpoint oxford',()=>wv.plain('var(--ind)','#e6e9f8',2),'Light to medium, about 100 to 130 GSM','The same basket structure made with much finer two-ply yarns, so the dots are tiny and the surface is smooth. Sits between oxford and poplin.',['Smoother and dressier than oxford','Still more opaque and crease-resistant than poplin'],['Less breathable than poplin','Costlier than plain oxford'],3,4,4,'Business shirts that need to go with a tie or a blazer.'],
-['royalox','Royal oxford',wv.royal,'Medium, about 120 to 150 GSM','A fancier oxford with a raised, often diagonal or dobby-like pattern in fine yarns; glossy and textured.',['Looks premium and has sheen','Texture hides creases'],['Warmer than poplin','Pattern reads formal, less casual'],3,4,4,'Premium office and evening shirts.'],
-['twill','Twill',()=>wv.twill('var(--ind)','#e4e7f6'),'Medium, about 110 to 150 GSM','Diagonal ribs made by stepping each crossing one yarn over. Soft, slightly lustrous, drapes better than poplin.',['Resists wrinkles better than poplin','Opaque even in white, rich colour'],['Slightly warmer and heavier','Shows wear lines at folds over time'],3,4,4,'Business shirts that need to survive a long day; chinos.'],
-['herring','Herringbone',wv.herring,'Medium, about 120 to 150 GSM','A twill whose diagonal reverses every few yarns, forming a broken V zigzag.',['Subtle texture that looks expensive','Hides creases'],['Warmer than poplin','Busier pattern can clash with patterned ties'],3,4,4,'Textured office shirts, jackets.'],
-['dobby','Dobby',wv.dobby,'Light to medium','Small geometric motifs (dots, diamonds, stripes) woven into the cloth by a dobby loom, not printed.',['Texture without loud print','Usually smooth and breathable'],['Quality varies widely','Raised motifs can snag'],4,4,4,'Office shirts with quiet texture.'],
-['linen','Linen',wv.linen,'About 120 to 200 GSM','Plain weave from flax fibre, with natural thick-thin slubs. Cool, dry, crisp hand that softens with every wash.',['The most breathable shirting; dries fast','Excellent for Bengaluru afternoons'],['Wrinkles at once','Can feel stiff when new; cotton-linen blends crease less'],5,2,3,'Summer and weekend shirts; cotton-linen blends for the office.'],
-['chambray','Chambray',wv.chambray,'Light, about 100 to 140 GSM','Plain weave with a coloured (often indigo) warp and white weft, so it looks like light denim but is thinner and softer.',['Denim look, poplin weight','Breathable, casual-smart'],['Reads casual for formal offices','Indigo can fade or rub off at first'],4,3,4,'Friday shirts, smart-casual.'],
-['denim','Denim',wv.denim,'Heavy, about 200 to 400 GSM (shirt denim at the light end)','A tough twill with indigo warp and white weft; diagonal ribs on the face, pale reverse.',['Very durable, ages well','Holds shape'],['Hot and heavy for Bengaluru afternoons','Stiff when new, bleeds dye'],2,5,3,'Jeans, jackets, heavier casual shirts.'],
-['seer','Seersucker',wv.seer,'Light','Stripes woven at different tensions so alternate stripes pucker, lifting the fabric off the skin.',['Excellent airflow; no ironing needed','Puckers hide creases'],['Reads summery and casual','Hard to find in India'],5,2,3,'Hot-weather and holiday shirts.'],
-['flannel','Flannel',wv.flannel,'Medium to heavy, about 150 to 250 GSM','Twill or plain weave brushed to raise a soft fuzzy nap, usually in checks.',['Soft and warm','Comfortable in a cold air-conditioned room'],['Too warm outdoors in Bengaluru','Nap pills over time'],2,3,4,'Winter and overshirt layer for a cold office.']
+const WV=[
+['poplin','Poplin (broadcloth)','About 90 to 120 GSM','Tight one-over-one-under plain weave with fine warp and slightly heavier weft, giving faint horizontal ribs. Smooth, flat, crisp.',['Cool, light and very office-appropriate','Irons to a sharp finish'],['Wrinkles easily, can be sheer in white','Little give across the shoulders'],'Formal and business shirts; the default office shirt.',4,4,4,'Crisp, cool formal shirt; wrinkles easily.',1],
+['oxford','Oxford','About 120 to 150 GSM','Basket weave: pairs of thin coloured warp yarns travel together over a thicker white weft, giving a soft speckled texture. The classic oxford cloth button-down has a soft collar roll.',['Durable, softens and looks better with washing','Hides creases and sweat better than poplin'],['Heavier and warmer than poplin','Too casual for formal suits'],'Button-down shirts for smart-casual office days.',3,4,4,'Durable smart-casual button-down; hides creases.',3],
+['pinpoint','Pinpoint oxford','About 100 to 130 GSM','The same basket structure with much finer two-ply yarns, so the dots are tiny and the surface is smooth. Sits between oxford and poplin.',['Smoother and dressier than oxford','More opaque than poplin'],['Less breathable than poplin','Costlier than plain oxford'],'Business shirts worn with a tie or blazer.',3,4,4,'Dressier oxford, between oxford and poplin.',2],
+['royalox','Royal oxford','About 120 to 150 GSM','A fancier oxford with a raised diagonal pattern in fine yarns; glossy and textured.',['Looks premium and has sheen','Texture hides creases'],['Warmer than poplin','Reads formal'],'Premium office and evening shirts.',3,4,4,'Glossy, textured premium shirt that hides creases.',3],
+['twill','Twill','About 110 to 150 GSM','Diagonal ribs made by stepping each crossing one yarn over. Soft, slightly lustrous, drapes better than poplin.',['Resists wrinkles better than poplin','Opaque even in white, rich colour'],['Slightly warmer and heavier','Shows wear lines at folds over time'],'Business shirts that must survive a long day; chinos.',3,4,4,'Best crease resistance among pure cotton shirtings.',4],
+['herring','Herringbone','About 120 to 150 GSM','A twill whose diagonal reverses every few yarns, forming a zigzag.',['Subtle texture that looks expensive','Hides creases'],['Warmer than poplin','Busy with patterned ties'],'Textured office shirts, jackets.',3,4,4,'Subtle texture that hides creases.',4],
+['dobby','Dobby','About 100 to 140 GSM','Small geometric motifs (dots, diamonds) woven in by a dobby loom, not printed.',['Texture without loud print','Usually smooth and breathable'],['Quality varies widely','Raised motifs can snag'],'Office shirts with quiet texture.',4,4,4,'Woven-in texture; breathable office shirt.',3],
+['linen','Linen','About 120 to 200 GSM','Plain weave from flax fibre with natural thick-thin slubs. Cool, dry, crisp hand that softens with washing.',['The most breathable shirting; dries fast','Excellent for Bengaluru afternoons'],['Wrinkles at once','Stiff when new; cotton-linen creases less'],'Summer and weekend shirts; cotton-linen for the office.',5,2,3,'Most breathable shirting; creases at once.',1],
+['chambray','Chambray','About 100 to 140 GSM','Plain weave with an indigo warp and white weft: looks like light denim, but thinner and softer.',['Denim look, poplin weight','Breathable, casual-smart'],['Reads casual for formal offices','Indigo can rub off at first'],'Friday shirts, smart-casual.',4,3,4,'Denim look at poplin weight; casual-smart.',2],
+['denim','Denim','200 to 400 GSM (shirt denim at the light end)','A tough twill with indigo warp and white weft; diagonal ribs on the face, pale reverse.',['Very durable, ages well','Holds shape'],['Hot and heavy for Bengaluru afternoons','Stiff when new, bleeds dye'],'Jeans, jackets, heavier casual shirts.',2,5,3,'Tough and warm; casual only.',4],
+['seer','Seersucker','About 100 to 130 GSM','Stripes woven at different tensions so alternate stripes pucker, lifting the fabric off the skin.',['Excellent airflow; no ironing needed','Puckers hide creases'],['Reads summery and casual','Hard to find in India'],'Hot-weather and holiday shirts.',5,2,3,'Puckered, airy, no ironing; summery.',5],
+['flannel','Flannel','About 150 to 250 GSM','Twill or plain weave brushed to raise a soft nap, usually in checks.',['Soft and warm','Comfortable in a cold air-conditioned room'],['Too warm outdoors in Bengaluru','Nap pills over time'],'Winter overshirt for a cold office.',2,3,4,'Warm brushed shirt for cold offices.',3]
 ];
-document.getElementById('wovens').innerHTML=W.map(f=>`<article class="fab" id="w-${f[0]}">
-<svg viewBox="0 0 420 150" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${f[1]} swatch">${f[2]()}</svg>
-<div class="in"><h3>${f[1]}</h3><div class="gsm">Typical weight: ${f[3]}</div><p>${f[4]}</p>
-<div class="bars">${bar('Airflow',f[7])}${bar('Shape hold',f[8])}${bar('Air-conditioning comfort',f[9])}</div>
-<ul>${f[5].map(x=>`<li>${x}</li>`).join('')}${f[6].map(x=>`<li style="color:var(--red)">${x}</li>`).join('')}</ul>
-<p class="use"><span class="k">Use:</span> ${f[10]}</p>${brands(f[0])}</div></article>`).join('');
+const brands=k=>{const a=L[k]||[];return a.length?`<div class="brands"><h4>Brands that use it</h4>${a.map(b=>`<div>${lk(b[2],b[0])}<br><small>${b[1]}</small></div>`).join('')}</div>`:''};
+const item=f=>`<details class="acc" data-id="${f[0]}"><summary><div class="row">
+ ${use(f[0],f[1])}<div><h3>${f[1]}</h3><span class="sm">${f[2]}</span></div>
+ <span class="mt" data-l="Airflow">${meter(f[7])}</span><span class="mt" data-l="Shape hold">${meter(f[8])}</span><span class="mt" data-l="Air-conditioning comfort">${meter(f[9])}</span><span class="mt" data-l="Crease resistance">${meter(f[11])}</span>
+ <span class="v">${f[10]}</span>${flag(f[1])}</div></summary>
+ <div class="body det">${use(f[0],f[1])}
+  <div><h4>Look and feel</h4><p>${f[3]}</p><h4>Typical use</h4><p>${f[6]}</p></div>
+  <div><h4>Pros</h4><ul>${f[4].map(x=>`<li>${x}</li>`).join('')}</ul><h4 style="margin-top:10px">Cons</h4><ul class="cons">${f[5].map(x=>`<li>${x}</li>`).join('')}</ul></div>
+  <div>${brands(f[0])}</div>
+ </div></details>`;
+function list(key,data){
+ const q=document.getElementById('q-'+key),s=document.getElementById('s-'+key),o=document.getElementById('o-'+key),l=document.getElementById('l-'+key),c=document.getElementById('c-'+key);
+ const draw=()=>{const t=q.value.trim().toLowerCase();let d=data.filter(f=>(!t||(f[1]+' '+f[6]+' '+f[10]).toLowerCase().includes(t))&&(!o.checked||f[9]>=4));
+  const k=s.value;if(k)d=[...d].sort((a,b)=>k==='1'?a[1].localeCompare(b[1]):b[+k]-a[+k]);
+  const open=new Set([...l.querySelectorAll('details[open]')].map(x=>x.dataset.id));
+  l.innerHTML=d.map(item).join('')||'<p class="sm">No fabric matches.</p>';
+  l.querySelectorAll('details').forEach(x=>{if(open.has(x.dataset.id))x.open=true});
+  c.textContent=`${d.length} of ${data.length} shown`;};
+ [q,s,o].forEach(e=>e.addEventListener('input',draw));draw();
+}
+list('knits',KN);list('wovens',WV);
+document.querySelectorAll('.showb').forEach(b=>b.addEventListener('change',()=>{document.body.classList.toggle('nobrands',!b.checked);document.querySelectorAll('.showb').forEach(x=>x.checked=b.checked)}));
 
-/* fibres: name, sweat handling, neat look, feel, pros, cons */
-const BL={Cotton:[['DaMENSCH','combed and Supima cotton tees','https://www.damensch.com/men/t-shirts']],Modal:[['H&M India','Fitted Tencel modal tee (women\'s listing)','https://www2.hm.com/en_in/productpage.1347186004.html']],Polyester:[['Decathlon','CP500 cricket polo, 100% polyester','https://www.decathlon.in/p/8926625/cricket-polo-short-sleeve-cp-500-men-black'],['Uniqlo India','AIRism tops','https://www.uniqlo.com/in/en/men/airism/tops']],'Cotton-polyester':[['Decathlon','MW500 golf polo, cotton-polyester, 235 GSM','https://www.decathlon.in/p/8732674/men-s-golf-cotton-and-polyester-short-sleeved-polo-shirt-mw500-dark-green']]};
+/* shortlist: name, construction, weight, price label, commute, look, ac, crease, verdict, url, price number */
+const S=[
+['Subtle Cloud Tee','Ottoman knit, 100% cotton','240 or 260 GSM','₹2,350 / ₹2,500',2,5,5,5,'Sharpest look indoors; warm on the commute.','https://subtlestore.com/products/the-cloud-tee-240',2350],
+['Subtle Flow Tee','Mercerised Supima polo','240 GSM','₹3,500',3,4,5,4,'Smooth, cool polo; brand says no ironing.','https://subtlestore.com/products/the-flow-tee',3500],
+['Saadaa polo','"Dual knit" (likely interlock), 100% cotton','210 GSM','₹999',3,4,5,4,'Best balance for an air-conditioned office.','https://saadaa.in/pages/men-showcase',999],
+['Jockey IM21','Super combed Supima, likely single jersey','Not stated','₹799',5,2,3,3,'Coolest and softest; most casual look.','https://www.jockey.in/collections/supima-cotton-t-shirts-new-arrival',799]
+];
+const sb=document.querySelector('#short tbody');let sk=null,sd=1;
+const drawS=()=>{let d=[...S];if(sk!==null)d.sort((a,b)=>sk===0?a[0].localeCompare(b[0])*sd:((sk===3?a[11]-b[11]:a[sk]-b[sk]))*sd);
+ sb.innerHTML=d.map(r=>`<tr><td><b>${lk(r[10],r[0])}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${meter(r[4])}</td><td>${meter(r[5])}</td><td>${meter(r[6])}</td><td>${meter(r[7])}</td><td>${r[8]}</td><td>${flag(r[0])}</td></tr>`).join('')};
+document.querySelectorAll('#short th[data-k]').forEach(th=>th.addEventListener('click',()=>{const k=+th.dataset.k;sd=sk===k?-sd:(k===0||k===3?1:-1);sk=k;drawS()}));drawS();
+
+/* fibres: icon id, name, sweat, neat, feel, pros, cons */
 const B=[
-['Cotton',4,2,'Soft, dry, familiar','Breathes, absorbs sweat, gentle on skin, no odour build-up','Slow to dry, wrinkles, can shrink and fade'],
-['Modal',4,3,'Silky, cool, very drapey','Absorbs more than cotton, resists shrinking, stays soft','Clings when damp, can pill, costs more'],
-['Viscose (rayon)',4,2,'Smooth and fluid','Cool against skin, drapes nicely','Weak when wet, shrinks, wrinkles'],
-['Lyocell (Tencel)',4,3,'Smooth, cool, slightly heavy','Breathable, strong, gentle on skin','Costlier, can crease'],
-['Polyester',2,5,'Smooth, slick, sometimes plasticky','Dries fast, holds shape, no wrinkles, colourfast','Holds odour, feels clammy once sweat cools'],
-['Cotton-polyester (CVC)',3,4,'Soft, slightly smooth','Fewer wrinkles, dries faster, cheaper','Less breathable than pure cotton, may pill'],
-['Elastane (Spandex)',1,4,'Stretch only, used at 2 to 8%','Fit and shape recovery','Reduces breathability, damaged by high heat in dryers']
+['f-cotton','Cotton',4,2,'Soft, dry, familiar','Breathes, absorbs sweat, gentle on skin, no odour build-up','Slow to dry, wrinkles, can shrink and fade'],
+['f-modal','Modal',4,3,'Silky, cool, very drapey','Absorbs more than cotton, resists shrinking, stays soft','Clings when damp, can pill, costs more'],
+['f-viscose','Viscose (rayon)',4,2,'Smooth and fluid','Cool against skin, drapes nicely','Weak when wet, shrinks, wrinkles'],
+['f-lyocell','Lyocell (Tencel)',4,3,'Smooth, cool, slightly heavy','Breathable, strong, gentle on skin','Costlier, can crease'],
+['f-polyester','Polyester',2,5,'Smooth, slick, sometimes plasticky','Dries fast, holds shape, no wrinkles, colourfast','Holds odour, feels clammy once sweat cools'],
+['f-cvc','Cotton-polyester (CVC)',3,4,'Soft, slightly smooth','Fewer wrinkles, dries faster, cheaper','Less breathable than pure cotton, may pill'],
+['f-elastane','Elastane (spandex)',1,4,'Stretch only, used at 2 to 8%','Fit and shape recovery','Reduces breathability; damaged by high heat in dryers']
 ];
-document.getElementById('fibrebars').innerHTML=B.map(b=>`<div class="row"><span class="k">${b[0]}</span><div>${bar('Sweat handling',b[1])}${bar('Stays neat',b[2])}</div></div>`).join('');
-document.getElementById('fibretab').innerHTML=B.map(b=>`<tr><td class="k">${b[0]}</td><td>${b[3]}</td><td>${b[4]}</td><td>${b[5]}</td><td>${(BL[b[0].split(' ')[0]]||[]).map(x=>`<a href="${esc(x[2])}" target="_blank" rel="noopener">${esc(x[0])}</a> <small>${esc(x[1])}</small>`).join('<br>')}</td></tr>`).join('');
+const BL={'Cotton':[['DaMENSCH','combed and Supima cotton tees','https://www.damensch.com/men/t-shirts'],['Raymond','100% cotton formal shirt','https://myraymond.com/collections/raymond/products/raymond-men-blue-solid-slim-fit-cotton-shirt-3']],'Modal':[['H&M India','Fitted Tencel modal tee (women\'s listing)','https://www2.hm.com/en_in/productpage.1347186004.html']],'Viscose (rayon)':[['Van Heusen','Polyester-viscose-modal-spandex shirt, on AJIO','https://www.ajio.com/van-heusen-men-slim-fit-shirt/p/702401469_black']],'Polyester':[['Decathlon','CP500 cricket polo, 100% polyester','https://www.decathlon.in/p/8926625/cricket-polo-short-sleeve-cp-500-men-black'],['Uniqlo India','AIRism tops','https://www.uniqlo.com/in/en/men/airism/tops']],'Cotton-polyester (CVC)':[['Decathlon','MW500 golf polo, cotton-polyester, 235 GSM','https://www.decathlon.in/p/8732674/men-s-golf-cotton-and-polyester-short-sleeved-polo-shirt-mw500-dark-green'],['Puma India','Ottoman tee, 86% cotton 14% polyester','https://in.puma.com/in/en/pd/wardrobe-essentials-mens-ottoman-knit-tee/634152']]};
+const fb=document.querySelector('#fib tbody');let fk=null,fd=1;
+const drawF=()=>{let d=[...B];if(fk!==null)d.sort((a,b)=>fk===0?a[1].localeCompare(b[1])*fd:(a[fk+1]-b[fk+1])*fd);
+ fb.innerHTML=d.map(b=>`<tr><td><svg class="ico" viewBox="0 0 120 120" role="img" aria-label="${b[1]} icon"><use href="#g-${b[0]}"/></svg></td><td><b>${b[1]}</b></td><td>${meter(b[2])}</td><td>${meter(b[3])}</td><td>${b[4]}</td><td>${b[5]}</td><td>${b[6]}</td><td>${(BL[b[1]]||[]).map(x=>`${lk(x[2],x[0])}<br><small>${x[1]}</small>`).join('<br>')}</td><td>${flag(b[1])}</td></tr>`).join('')};
+document.querySelectorAll('#fib th[data-k]').forEach(th=>th.addEventListener('click',()=>{const k=+th.dataset.k;fd=fk===k?-fd:(k===0?1:-1);fk=k;drawF()}));drawF();
 
-/* shortlist comparison */
-const S=[['Subtle Cloud Tee (240)',2,5,5],['Saadaa polo (210)',3,4,5],['Jockey IM21 Supima',5,2,3]];
-document.getElementById('shortbars').innerHTML=S.map(x=>`<div class="row"><span class="k">${x[0]}</span><div>${bar('Commute comfort',x[1])}${bar('Office look',x[2])}${bar('Air-conditioning comfort',x[3])}</div></div>`).join('');
+/* graphics gallery */
+const groups=[['all','All'],['knit','Knits'],['weave','Weaves'],['diagram','Diagrams'],['fibre','Fibre icons']];let gsel='all';
+const gc=document.getElementById('gchips'),gal=document.getElementById('gal');
+const drawG=()=>{const d=G.list.filter(x=>gsel==='all'||x.group===gsel);
+ gc.innerHTML=groups.map(([k,n])=>`<button type="button" data-g="${k}" aria-pressed="${k===gsel}">${n}</button>`).join('');
+ gal.innerHTML=d.map(x=>`<figure><svg viewBox="0 0 ${x.w} ${x.h}" role="img" aria-label="${x.name}"><use href="#g-${x.id}"/></svg><figcaption><span><b>${x.name}</b><br><small>${x.group} · ${x.id}</small></span><button type="button" class="btn" data-copy="${x.id}">Copy SVG</button></figcaption></figure>`).join('');
+ document.getElementById('c-graphics').textContent=`${d.length} of ${G.list.length} drawings · graphics.js version ${G.version}`;};
+gc.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){gsel=b.dataset.g;drawG()}});
+gal.addEventListener('click',async e=>{const b=e.target.closest('[data-copy]');if(!b)return;try{await navigator.clipboard.writeText(G.svg(b.dataset.copy));b.textContent='Copied'}catch(err){b.textContent='Copy blocked'}setTimeout(()=>b.textContent='Copy SVG',1800)});
+drawG();
+
+/* cautions */
+const C=['Seven brand product pages opened but the item had no stock on 15-Dec-2026: Puma ottoman polo (white), Puma waffle tee, Puma seersucker shirt, U.S. Polo Assn. oxford, twill and dobby shirts, and the Levi\'s denim shirt.','H&M interlock, rib and modal examples are women\'s listings, kept only to show the fabric.','Bombay Shirt Company collection pages opened with the right titles, but their products load only in a full browser, so stock was not confirmed.','The Subtle Cloud Tee 260 GSM page did not open when checked; the 240 GSM page did.','Saadaa links go to its men\'s page; no product page for the 210 GSM polo was found.','The Uniqlo India polo link is an article dated 12-Mar-2025, so the range may have changed.','All scores are estimates from fabric type and weight, not lab tests.'];
+document.getElementById('cautions').innerHTML=C.map(x=>`<li>${x}</li>`).join('');
+document.getElementById('haz').textContent='⚠ '+C.length;
+const hz=document.getElementById('haz'),hl=document.getElementById('hazlist');
+hz.addEventListener('click',e=>{e.stopPropagation();hl.hidden=!hl.hidden;hz.setAttribute('aria-expanded',String(!hl.hidden))});
+document.addEventListener('click',e=>{if(!hl.hidden&&!hl.contains(e.target)){hl.hidden=true;hz.setAttribute('aria-expanded','false')}});
+
+/* revisions */
+const R=[
+['Version 5','16-Dec-2026 17:57 IST',['New custom graphics library (graphics.js version 1.0): 21 fabric drawings built from real loop and weave geometry, 3 diagrams and 7 fibre icons, replacing all earlier drawings.','Graphics library tab with filters and Copy SVG for each drawing.','New layout: fixed tabs, accordions with one-line conclusions, filters and sorting for knits and wovens, sortable shortlist and fibre tables.','Crease resistance score added to every fabric and shortlist item; new "Reducing wrinkles in cotton" section with brand findings checked 16-Dec-2026.','Subtle Flow Tee added to the shortlist; Arrow, Raymond and Van Heusen links added.','Cautions collected under one ⚠ badge; ⚑ feedback button on rows (opens a GitHub issue); this Revisions tab.']],
+['Version 4','15-Dec-2026 07:38 IST',['Oxford split into oxford, pinpoint oxford and royal oxford.','Kingdom Of White oxford and royal oxford links added.']],
+['Version 3','15-Dec-2026 07:29 IST',['Subtle (Cloud Tee, Flow Tee) and Saadaa links added.']],
+['Version 2','15-Dec-2026 07:27 IST',['Ten woven shirtings added.','Brand links for every fabric, checked 15-Dec-2026.','Cotton-polyester row added to fibres.']],
+['Version 1','15-Dec-2026 07:03 IST',['First version: nine knit structures, yarn and cotton grades, weight ranges, fibre blends, shortlist and in-store checks.']]
+];
+document.getElementById('revs').innerHTML=R.map((r,i)=>`<details class="acc"${i?'':' open'}><summary><div class="sumtxt"><b>${r[0]}</b><span>${r[1]} · ${r[2].length} change${r[2].length>1?'s':''}: ${r[2][0]}</span></div></summary><div class="body"><ul>${r[2].map(x=>`<li>${x}</li>`).join('')}</ul></div></details>`).join('');
+
+/* tabs on the hash */
+const tabs=['overview','knits','wovens','yarn','fibres','graphics','revisions'];
+const show=()=>{const h=location.hash.slice(1),t=tabs.includes(h)?h:'overview';
+ tabs.forEach(x=>{document.getElementById('t-'+x).hidden=x!==t});
+ document.querySelectorAll('.tabs a').forEach(a=>{if(a.getAttribute('href')==='#'+t)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+ window.scrollTo(0,0);};
+window.addEventListener('hashchange',show);show();
 }
 </script>
 </body>
